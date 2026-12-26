@@ -1630,7 +1630,56 @@ main{padding-bottom:116px}
 .season-history-mini .career-season-details>span{font-size:12px!important;font-weight:400!important;color:#e8f2ff!important}
 .season-history-mini .career-season-details>small{font-size:10px!important;color:#b4c9dd!important;text-align:right!important}
 .season-history-mini .career-season-details .career-winner-name{color:#f3f7ff}
-</style><main><div class="gamebranding"><div class="sha-logo" role="img" aria-label="Swedish Hockey Arcade"><div class="sha-logo-country"><span></span><b>SWEDISH</b><span></span></div><div class="sha-logo-wordmark"><strong>HOCKEY</strong><strong>ARCADE</strong></div></div><div class="small sha-version">BETA 1.5.6.6 · FIGHT ARCADE TEST · UTVECKLINGSVERSION · INOFFICIELLT FANSPEL</div></div><div id="app"></div></main><script>
+</style><!-- Xethia Game Studios startup splash v1 -->
+<style>
+#xethia-startup{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:hidden;background:#08070b;color:#f6f1ff;opacity:1;visibility:visible;pointer-events:auto;touch-action:none;transition:opacity .42s ease,visibility .42s;isolation:isolate;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center;box-sizing:border-box}
+#xethia-startup.xethia-exit{opacity:0;visibility:hidden;pointer-events:none}
+#xethia-startup .xethia-inner{display:flex;flex-direction:column;align-items:center;width:min(88vw,480px);gap:0;animation:xethia-enter .65s cubic-bezier(.2,.8,.2,1) both}
+#xethia-startup .xethia-mark{display:block;width:clamp(72px,18vw,112px);height:auto;overflow:visible;filter:drop-shadow(0 0 24px #a78bfa55);animation:xethia-mark-in .75s cubic-bezier(.18,.75,.22,1) both}
+#xethia-startup .xethia-name{margin:26px 0 0;color:#f6f1ff;font-size:clamp(25px,6vw,43px);font-weight:850;letter-spacing:.22em;line-height:1.15;padding-left:.22em}
+#xethia-startup .xethia-sub{margin:7px 0 0;color:#b9a7df;font-size:clamp(9px,2.4vw,13px);font-weight:650;letter-spacing:.31em;padding-left:.31em}
+#xethia-startup .xethia-track{margin-top:42px;width:132px;height:3px;border-radius:4px;background:#282135;overflow:hidden}
+#xethia-startup .xethia-track::after{content:"";display:block;width:45%;height:100%;border-radius:4px;background:#b89aff;animation:xethia-progress 1.15s ease-in-out infinite}
+#xethia-startup .xethia-label{margin:12px 0 0;color:#9e94ad;font-size:10px;font-weight:600;letter-spacing:.18em}
+@keyframes xethia-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes xethia-mark-in{from{opacity:0;transform:scale(.82) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes xethia-progress{from{transform:translateX(-110%)}to{transform:translateX(235%)}}
+@media(prefers-reduced-motion:reduce){#xethia-startup,#xethia-startup *{animation:none!important;transition:none!important}#xethia-startup .xethia-track::after{animation:none!important;width:100%}}
+/* Preserve invite links while their already-open lobby stays behind the intro. */
+body:has(#xethia-startup:not(.xethia-exit)) #onlineDialog[open]{visibility:hidden;pointer-events:none}
+body:has(#xethia-startup:not(.xethia-exit)) #onlineDialog[open]::backdrop{background:transparent;backdrop-filter:none}
+</style>
+<div id="xethia-startup" role="status" aria-label="Xethia Game Studios — Loading game">
+  <div class="xethia-inner">
+    <svg class="xethia-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#b89aff" d="M2 3h12l32 42H34z"/><path fill="#eee5ff" d="M34 3h12L14 45H2z"/></svg>
+    <div class="xethia-name">XETHIA</div>
+    <div class="xethia-sub">GAME STUDIOS</div>
+    <div class="xethia-track" aria-hidden="true"></div>
+    <div class="xethia-label">LOADING GAME...</div>
+  </div>
+</div>
+<script>
+(function(){
+  var splash=document.getElementById('xethia-startup');
+  if(!splash)return;
+  var start=performance.now(),finished=false,timeout;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function dismiss(){
+    if(finished)return;
+    finished=true;
+    clearTimeout(timeout);
+    splash.classList.add('xethia-exit');
+    setTimeout(function(){splash.remove();},reduced?0:450);
+  }
+  function ready(){setTimeout(dismiss,Math.max(0,(reduced?0:1400)-(performance.now()-start)));}
+  timeout=setTimeout(dismiss,8000);
+  if(document.readyState==='complete')ready();
+  else window.addEventListener('load',ready,{once:true});
+})();
+</script>
+<noscript><style>#xethia-startup{display:none!important}</style></noscript>
+<!-- End Xethia startup splash -->
+<main><div class="gamebranding"><div class="sha-logo" role="img" aria-label="Swedish Hockey Arcade"><div class="sha-logo-country"><span></span><b>SWEDISH</b><span></span></div><div class="sha-logo-wordmark"><strong>HOCKEY</strong><strong>ARCADE</strong></div></div><div class="small sha-version">BETA 1.5.6.6 · FIGHT ARCADE TEST · UTVECKLINGSVERSION · INOFFICIELLT FANSPEL</div></div><div id="app"></div></main><script>
 const T=['Brynäs','Frölunda','Färjestad','Skellefteå','Växjö','Rögle','Luleå','Timrå','Örebro','Linköping','HV71','Leksand','Malmö','Djurgården'],C=['BIF','FHC','FBK','SKE','VLH','RBK','LHF','TIK','ÖHK','LHC','HV71','LIF','MIF','DIF'],K=['#d5ac46','#ce263f','#17834c','#e6ba36','#ed8937','#168b5d','#d33a38','#c83434','#bc243b','#1c76b8','#1559a2','#2474b8','#db2937','#e5b82e'];
 let a=T.map((_,i)=>i),first=[];for(let r=0;r<13;r++){first.push(Array.from({length:7},(_,j)=>[a[j],a[13-j]]));a=[a[0],a[13],...a.slice(1,13)]}let rev=first.map(r=>r.map(([x,y])=>[y,x])),F=[...first,...rev,...first,...rev];
 /* BETA 1.3.1: Each career season owns its schedule; original fixtures stay as fallback. */
